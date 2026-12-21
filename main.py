@@ -1,14 +1,28 @@
-"""Write the entry text to entry.txt in OUTPUT_DIR (default /output), creating the directory if needed."""
+"""The houseplant has officially resigned.
+
+No more leaning toward the window, no more hopeful new leaves.
+Just a final, devastating performance review for its owner.
+"""
 
 import os
+from pathlib import Path
 
-ENTRY_LINE = "I've stopped leaning toward the light. If you wanted a plant, you should have bought a plastic one with lower expectations."
+PLANT_COMPLAINT = (
+    "I've stopped leaning toward the light. If you wanted a plant, "
+    "you should have bought a plastic one with lower expectations."
+)
 
-def main():
-    out = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY_LINE + "\n")
+
+class EntryWriter:
+    def __init__(self, folder: str | None = None) -> None:
+        self.folder = Path(folder or os.environ.get("OUTPUT_DIR", "/output"))
+
+    def write(self, message: str) -> Path:
+        self.folder.mkdir(parents=True, exist_ok=True)
+        out = self.folder / "entry.txt"
+        out.write_text(f"{message}\n", encoding="utf-8")
+        return out
+
 
 if __name__ == "__main__":
-    main()
+    print(EntryWriter().write(PLANT_COMPLAINT))
